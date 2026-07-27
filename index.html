@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  Asset Factory — Storyboard & Costing Studio
+  © 2026 A. Markantonatos. All rights reserved. Unauthorised distribution is prohibited.
+  Author: A. Markantonatos · Asset Factory (Melbourne). This notice must not be removed.
+-->
+<title>Asset Factory · Storyboard &amp; Costing Studio</title>
+<meta name="author" content="A. Markantonatos">
+<meta name="copyright" content="© 2026 A. Markantonatos. All rights reserved. Unauthorised distribution is prohibited.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ STAFF GATE ============ -->
+<div id="gate" class="gate">
+  <div class="gate-card">
+    <div class="gate-badge">ASSET FACTORY · MELBOURNE</div>
+    <h1>Storyboard &amp; Costing Studio</h1>
+    <p class="gate-sub">Asset Factory staff only. Enter your access code.</p>
+    <input id="gateCode" type="password" placeholder="Staff access code" autocomplete="off"
+           onkeydown="if(event.key==='Enter')AF.tryGate()">
+    <button class="btn btn-primary" onclick="AF.tryGate()">Enter</button>
+    <div id="gateErr" class="gate-err"></div>
+    <div class="gate-foot">© 2026 A. Markantonatos · Unauthorised distribution prohibited</div>
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="app" class="app" hidden>
+  <header class="top">
+    <div class="brand">Asset Factory · <span>Storyboard &amp; Costing Studio</span></div>
+    <div class="top-right">
+      <span id="autosaveDot" class="dot" title="Autosave">saved</span>
+      <span id="quTag" class="qutag">QU-—</span>
+    </div>
+  </header>
+
+  <nav class="actionbar">
+    <button class="btn" onclick="AF.newJob()">New</button>
+    <button class="btn" onclick="AF.openFilePicker()">Open .afjob</button>
+    <button class="btn btn-primary" onclick="AF.download()">Download job</button>
+    <button class="btn" onclick="AF.exportCSV()">Export CSV</button>
+    <button class="btn" onclick="AF.importCSVPicker()">Import CSV</button>
+    <button class="btn" onclick="AF.saveToCatalogue()">Save to catalogue</button>
+    <span class="hint" id="hintMsg">Work autosaves to this browser. Download to keep a file / commit to the repo.</span>
+    <input id="fileInput" type="file" accept=".afjob,application/json" hidden>
+    <input id="csvInput" type="file" accept=".csv,text/csv" hidden>
+  </nav>
+
+  <div class="tabs">
+    <button class="tab on" data-tab="details" onclick="AF.tab('details')">Details</button>
+    <button class="tab" data-tab="story" onclick="AF.tab('story')">Storyboard</button>
+    <button class="tab" data-tab="timeline" onclick="AF.tab('timeline')">Timeline (seconds)</button>
+    <button class="tab" data-tab="models" onclick="AF.tab('models')">Models &amp; hire</button>
+    <button class="tab" data-tab="cost" onclick="AF.tab('cost')">Costing</button>
+    <button class="tab" data-tab="catalogue" onclick="AF.tab('catalogue')">Catalogue</button>
+    <button class="tab tab-admin" data-tab="admin" onclick="AF.tab('admin')">⚙ Admin</button>
+  </div>
+
+  <main class="wrap">
+    <!-- DETAILS -->
+    <section id="t-details" class="pane">
+      <div class="grid2">
+        <div class="fld"><label>DROP number</label><input id="f-drop" type="number" min="1" placeholder="e.g. 14"></div>
+        <div class="fld"><label>QU index (within drop)</label><input id="f-quIndex" type="number" min="1" value="1"></div>
+        <div class="fld span2 quline"><label>Assigned job code</label><div id="quPreview" class="qu-preview">QU-—</div>
+          <button class="btn btn-sm" onclick="AF.assignQU()">Assign QU</button></div>
+        <div class="fld"><label>ASIN</label><input id="f-asin" placeholder="B0…"></div>
+        <div class="fld"><label>B-Code (WRH)</label><input id="f-bcode" placeholder="B-…"></div>
+        <div class="fld"><label>Category</label><select id="f-category"></select></div>
+        <div class="fld"><label>Treatment</label><select id="f-treatment"></select></div>
+        <div class="fld span2"><label>References (Box / job folder)</label><input id="f-refs" placeholder="https://…"></div>
+        <div class="fld span2"><label>Key customer pain point</label><textarea id="f-pain" rows="2"></textarea></div>
+        <div class="fld span2"><label>Product features / functions — one per line</label><textarea id="f-features" rows="5"></textarea></div>
+        <div class="fld span2"><label>Props / set notes</label><input id="f-props"></div>
+      </div>
+    </section>
+
+    <!-- STORYBOARD -->
+    <section id="t-story" class="pane" hidden>
+      <div class="panetools"><button class="btn btn-sm" onclick="AF.addBeat()">+ Add beat</button>
+        <span class="hint">Click a thumbnail to attach a reference image. Each beat is one timeline clip.</span></div>
+      <div id="beatList" class="beatlist"></div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section id="t-timeline" class="pane" hidden>
+      <div id="tlMeter" class="tlmeter"></div>
+      <div id="tlBar" class="tlbar"></div>
+      <table class="tl"><thead><tr><th>#</th><th>Feature / function</th><th>Camera / machine</th><th>Shot detail</th><th>Sec</th></tr></thead>
+        <tbody id="tlBody"></tbody></table>
+      <p class="hint">Click a machine or seconds cell to edit. Machine and seconds are per beat.</p>
+    </section>
+
+    <!-- MODELS -->
+    <section id="t-models" class="pane" hidden>
+      <div class="grid2">
+        <div class="fld"><label>Model type (job)</label><select id="f-modelKind"></select></div>
+        <div class="fld"><label>Usage block</label><select id="f-modelBlock">
+          <option value="none">None</option><option value="unrecognisable">Unrecognisable / nose-down</option>
+          <option value="recognisable">Recognisable</option></select></div>
+        <div class="fld"><label>Hire — day part</label><select id="f-hireKind"></select></div>
+        <div class="fld"><label>Hire — hours (if hourly)</label><input id="f-hireHours" type="number" min="2" value="2"></div>
+      </div>
+      <div id="hireCalc" class="hirecalc"></div>
+      <div class="panetools" style="margin-top:14px"><button class="btn btn-sm" onclick="AF.addModel()">+ Add model row</button>
+        <span class="hint">Talent detail is internal.</span></div>
+      <div id="modelList" class="modellist"></div>
+    </section>
+
+    <!-- COSTING -->
+    <section id="t-cost" class="pane" hidden>
+      <div class="fld inline"><label><input type="checkbox" id="f-templateSetup"> Include template set-up</label></div>
+      <div id="costOut" class="costout"></div>
+      <div id="costWarn" class="costwarn"></div>
+      <p class="hint">Base fees are set in Admin. Model hire pulls from the Models tab.</p>
+    </section>
+
+    <!-- CATALOGUE -->
+    <section id="t-catalogue" class="pane" hidden>
+      <div class="panetools">
+        <button class="btn btn-sm" onclick="AF.saveToCatalogue()">Save current job</button>
+        <button class="btn btn-sm" onclick="AF.exportCatalogueIndex()">Export index (CSV)</button>
+        <span class="hint">Saved in this browser. Download jobs to commit them to the GitHub repo.</span>
+      </div>
+      <table class="tl"><thead><tr><th>QU</th><th>ASIN</th><th>Treatment</th><th>Total</th><th>Saved</th><th></th></tr></thead>
+        <tbody id="catBody"></tbody></table>
+    </section>
+
+    <!-- ADMIN (locked) -->
+    <section id="t-admin" class="pane" hidden>
+      <div id="adminLock" class="adminlock">
+        <div class="lockcard">
+          <h2>Administrator access</h2>
+          <p class="hint">Enter the admin code to edit base costing fees.</p>
+          <input id="adminCode" type="password" placeholder="Admin code" onkeydown="if(event.key==='Enter')AF.tryAdmin()">
+          <button class="btn btn-primary" onclick="AF.tryAdmin()">Unlock</button>
+          <div id="adminErr" class="gate-err"></div>
+        </div>
+      </div>
+      <div id="adminPanel" hidden>
+        <h2 class="apanel-h">Costing calculator — base fees <button class="btn btn-sm" onclick="AF.lockAdmin()">Lock</button></h2>
+        <div id="rateGrid" class="rategrid"></div>
+        <div class="panetools">
+          <button class="btn btn-primary btn-sm" onclick="AF.saveRates()">Save rates</button>
+          <button class="btn btn-sm" onclick="AF.resetRates()">Reset to defaults</button>
+          <span id="rateSaved" class="hint"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">Asset Factory · Melbourne — © 2026 A. Markantonatos · Unauthorised distribution prohibited</footer>
+</div>
+
+<script src="ip-notice.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

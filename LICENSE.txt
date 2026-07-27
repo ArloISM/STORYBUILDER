@@ -1,0 +1,17 @@
+PROPRIETARY LICENCE
+
+Asset Factory — Storyboard & Costing Studio
+© 2026 A. Markantonatos. All rights reserved.
+
+Author: A. Markantonatos, created for Asset Factory (Melbourne).
+
+This software and all of its parts — including its design, structure, costing
+logic, rate models, and data schema — are the intellectual property of
+A. Markantonatos.
+
+UNAUTHORISED DISTRIBUTION IS PROHIBITED. Unauthorised copying, distribution,
+resale, sublicensing, or public deployment of this software or any derivative,
+in whole or in part, by any party other than the author or Asset Factory, is
+expressly prohibited.
+
+The authorship notices embedded in the source files must not be removed.

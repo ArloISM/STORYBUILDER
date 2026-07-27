@@ -1,0 +1,116 @@
+/*!
+ * Asset Factory — Storyboard & Costing Studio
+ * © 2026 A. Markantonatos. All rights reserved. Unauthorised distribution is prohibited.
+ * Author: A. Markantonatos · Asset Factory (Melbourne). This notice must not be removed.
+ */
+:root{
+  --ink:#14181f;--ink2:#1f2733;--panel:#eef1f6;--line:#d9dee6;--line2:#c4ccd6;
+  --teal:#0e7c86;--teal-d:#0a5a61;--warm:#b8532a;--mut:#6b7686;--paper:#fff;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:var(--sans);color:var(--ink2);background:var(--panel);font-size:14px;line-height:1.45}
+.hint{color:var(--mut);font-size:12px}.pad{padding:12px}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink2);padding:8px 13px;border-radius:7px;cursor:pointer;font-size:13px}
+.btn:hover{background:var(--panel)}
+.btn-primary{background:var(--teal);color:#fff;border-color:var(--teal)}.btn-primary:hover{background:var(--teal-d)}
+.btn-sm{padding:5px 10px;font-size:12px}
+.btn-warn{color:var(--warm)}
+
+/* ---- gate ---- */
+.gate{position:fixed;inset:0;background:linear-gradient(160deg,#14181f,#1f2733);display:flex;align-items:center;justify-content:center;z-index:50}
+.gate-card{background:#fff;border-radius:14px;padding:34px 32px;width:360px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.gate-badge{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--teal);border:1px solid var(--line);display:inline-block;padding:4px 9px;border-radius:5px;margin-bottom:16px}
+.gate-card h1{font-size:19px;margin-bottom:6px}
+.gate-sub{color:var(--mut);font-size:13px;margin-bottom:18px}
+.gate-card input{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;font-size:14px;margin-bottom:12px}
+.gate-card .btn{width:100%}
+.gate-err{color:#c0392b;font-size:12px;min-height:16px;margin-top:8px}
+.gate-foot{margin-top:18px;font-size:10px;color:#9aa3af}
+
+/* ---- app chrome ---- */
+.top{background:var(--ink);color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:700}.brand span{font-weight:400;color:#aeb8c6}
+.top-right{display:flex;gap:14px;align-items:center}
+.dot{font-size:11px;color:#7fd6c4;font-family:var(--mono)}
+.qutag{font-family:var(--mono);font-size:12px;color:#cdd6e0;background:#222b36;padding:4px 9px;border-radius:5px}
+.actionbar{background:#fff;border-bottom:1px solid var(--line);padding:9px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.actionbar .hint{margin-left:6px}
+.tabs{background:var(--panel);padding:0 12px;display:flex;gap:2px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tab{border:none;background:transparent;padding:12px 15px;cursor:pointer;font-size:13px;color:var(--mut);border-bottom:3px solid transparent}
+.tab.on{color:var(--ink);border-bottom-color:var(--teal);font-weight:600}
+.tab-admin{margin-left:auto;color:var(--warm)}
+.wrap{max-width:1080px;margin:0 auto;padding:18px}
+.pane{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px}
+.foot{text-align:center;color:var(--mut);font-size:11px;padding:16px}
+
+/* ---- fields ---- */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fld{display:flex;flex-direction:column;gap:4px}
+.fld.span2{grid-column:span 2}
+.fld.inline{flex-direction:row;align-items:center}
+.fld label{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+.fld input,.fld select,.fld textarea{padding:9px;border:1px solid var(--line);border-radius:7px;font-size:14px;font-family:inherit;background:#fff}
+.quline{flex-direction:row;align-items:center;gap:12px}
+.qu-preview{font-family:var(--mono);font-size:16px;background:var(--panel);padding:9px 13px;border-radius:7px;flex:1}
+
+/* ---- storyboard ---- */
+.panetools{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.beat{display:grid;grid-template-columns:44px 120px 1fr 190px;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:9px}
+.beat-no{background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:16px}
+.beat-im{background:var(--panel);min-height:96px;display:flex;align-items:center;justify-content:center;cursor:pointer;border-right:1px solid var(--line);overflow:hidden}
+.beat-im img{width:100%;height:100%;object-fit:cover}
+.beat-im span{color:var(--mut);font-size:12px}
+.beat-cx{padding:8px 10px;display:flex;flex-direction:column;gap:6px}
+.beat-ti{border:none;font-weight:700;color:var(--teal-d);font-size:14px;padding:2px}
+.beat-ds{border:1px solid var(--line);border-radius:6px;font-family:inherit;font-size:13px;padding:5px;resize:vertical}
+.beat-ang{padding:8px;background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;gap:5px}
+.beat-ang label{font-size:10px;text-transform:uppercase;color:var(--mut)}
+.beat-ang select{padding:5px;border:1px solid var(--line);border-radius:6px}
+
+/* ---- timeline ---- */
+.tlmeter{font-weight:700;margin-bottom:8px}
+.tlbar{display:flex;height:42px;border-radius:7px;overflow:hidden;border:1px solid var(--line2);margin-bottom:12px}
+.seg{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:9px;overflow:hidden;white-space:nowrap;border-right:1px solid rgba(255,255,255,.4)}
+.seg b{font-family:var(--mono);font-size:10px}.seg span{font-size:8px;opacity:.9}
+table.tl{width:100%;border-collapse:collapse}
+table.tl th{font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);text-align:left;padding:6px}
+table.tl td{padding:6px;border-top:1px solid var(--line);font-size:13px;vertical-align:middle}
+table.tl td.c{text-align:center}
+table.tl select{padding:5px;border:1px solid var(--line);border-radius:6px}
+.secin{width:64px;padding:5px;border:1px solid var(--line);border-radius:6px;text-align:center}
+
+/* ---- models / hire ---- */
+.mrow{display:grid;grid-template-columns:88px 1fr 1fr 150px 30px;gap:10px;align-items:start;border:1px solid var(--line);border-radius:8px;padding:9px;margin-bottom:9px}
+.m-im{width:88px;height:100px;background:var(--panel);border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden}
+.m-im img{width:100%;height:100%;object-fit:cover}.m-im span{font-size:11px;color:var(--mut)}
+.m-fields{display:flex;flex-direction:column;gap:7px}
+.mrow input,.mrow select,.mrow textarea{padding:7px;border:1px solid var(--line);border-radius:6px;font-family:inherit;font-size:13px}
+.mrow textarea{min-height:64px;resize:vertical}
+.hirebox{max-width:360px;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:6px}
+.hrow{display:flex;justify-content:space-between;padding:8px 12px;border-top:1px solid var(--line);font-size:13px}
+.hrow:first-child{border-top:none}
+.hrow.tot{background:var(--panel);font-weight:700}
+
+/* ---- costing ---- */
+.costtable{width:100%;max-width:460px;border-collapse:collapse}
+.costtable td{padding:8px 6px;border-top:1px solid var(--line)}
+.costtable td:last-child{text-align:right;font-family:var(--mono)}
+.costtable tr.sub td{border-top:2px solid var(--ink2);font-weight:600}
+.costtable tr.tot td{font-weight:700;font-size:16px;color:var(--teal-d)}
+.costwarn{margin-top:14px}
+.warn{background:#fff6e9;border-left:3px solid #d08a2a;padding:8px 12px;font-size:12.5px;margin-bottom:6px;border-radius:4px}
+
+/* ---- admin ---- */
+.adminlock{display:flex;justify-content:center;padding:30px}
+.lockcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:26px;width:340px;text-align:center}
+.lockcard input{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;margin:12px 0}
+.apanel-h{display:flex;justify-content:space-between;align-items:center;font-size:16px;margin-bottom:14px}
+.rategrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.rfld{display:flex;flex-direction:column;gap:4px}
+.rfld label{font-size:11px;color:var(--mut)}
+.rfld input{padding:8px;border:1px solid var(--line);border-radius:6px;font-family:var(--mono)}
+
+@media(max-width:720px){.grid2,.rategrid{grid-template-columns:1fr}.beat{grid-template-columns:36px 90px 1fr}.beat-ang{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.mrow{grid-template-columns:1fr}}

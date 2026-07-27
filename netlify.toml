@@ -1,0 +1,9 @@
+# Asset Factory — Storyboard & Costing Studio
+# © 2026 A. Markantonatos. Unauthorised distribution prohibited.
+[build]
+  publish = "."
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
